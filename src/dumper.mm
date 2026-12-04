@@ -30,8 +30,7 @@ int runDumper() {
     const Client &client = clients.front();
     Task task;
     kern_return_t result = task_for_pid(mach_task_self(), client.pid, &task.port);
-    require(result == KERN_SUCCESS, "task_for_pid failed: " + std::string(mach_error_string(result)) +
-        ". Run with authorized task access; macOS may deny access based on the client's signing and entitlements.");
+    require(result == KERN_SUCCESS, "task_for_pid failed: " + std::string(mach_error_string(result)));
     char confirmed[PROC_PIDPATHINFO_MAXSIZE] = {};
     require(proc_pidpath(client.pid, confirmed, sizeof(confirmed)) > 0 && client.path == confirmed,
         "Client exited or its executable changed during attachment");
