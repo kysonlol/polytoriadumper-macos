@@ -1,0 +1,5 @@
+polytoria-dumper
+bin/
+build/
+offsets.h
+.DS_Store
